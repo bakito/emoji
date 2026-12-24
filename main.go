@@ -85,10 +85,7 @@ func renderEmojiTable(emojis []string) {
 
 	var data [][]string
 	for i := 0; i < len(emojis); i += columnsPerRow {
-		end := i + columnsPerRow
-		if end > len(emojis) {
-			end = len(emojis)
-		}
+		end := min(i+columnsPerRow, len(emojis))
 
 		rowItems := emojis[i:end]
 		row := []string{color.HiBlackString("%02d", (i/columnsPerRow)+1)}
